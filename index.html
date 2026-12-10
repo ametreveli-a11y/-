@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>მხიარული მათემატიკა</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #fff4d6, #e5f5ff, #fce7f3);
+    color: #39415c;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px 15px;
+}
+
+header h1 {
+    color: #7354c9;
+    font-size: 36px;
+    margin: 0;
+    font-weight: 900;
+}
+
+header p {
+    font-size: 18px;
+    color: #68718c;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+}
+
+nav button {
+    border: none;
+    border-radius: 18px;
+    padding: 15px 22px;
+    font-size: 17px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    color: white;
+    background: #a78bfa;
+    box-shadow: 0 5px 0 #8063d2;
+    transition: 0.2s;
+}
+
+nav button:nth-child(2) {
+    background: #ffad60;
+    box-shadow: 0 5px 0 #df8841;
+}
+
+nav button:nth-child(3) {
+    background: #4fc9b0;
+    box-shadow: 0 5px 0 #299d88;
+}
+
+nav button.active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+main {
+    max-width: 850px;
+    margin: 15px auto;
+    padding: 15px;
+}
+
+.page {
+    display: none;
+    background: white;
+    border-radius: 30px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px #a8a8c333;
+    min-height: 420px;
+}
+
+.page.active {
+    display: block;
+}
+
+.page h2 {
+    font-size: 28px;
+    color: #7354c9;
+    margin-top: 0;
+}
+
+.instruction {
+    font-size: 19px;
+    color: #68718c;
+    font-weight: 700;
+}
+
+.task {
+    background: #f5f0ff;
+    border-radius: 25px;
+    padding: 25px 10px;
+    margin: 25px auto;
+    max-width: 600px;
+}
+
+.example {
+    font-size: 52px;
+    font-weight: 900;
+    color: #6246bb;
+    margin: 20px 0;
+}
+
+.objects {
+    font-size: 35px;
+    line-height: 1.8;
+    margin: 15px;
+    overflow-wrap: anywhere;
+}
+
+input {
+    width: 120px;
+    height: 60px;
+    border: 3px solid #c4b5fd;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    color: #6246bb;
+    font-family: inherit;
+}
+
+input:focus {
+    outline: 3px solid #e9ddff;
+}
+
+.action {
+    border: none;
+    border-radius: 16px;
+    padding: 14px 25px;
+    font-size: 18px;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    margin: 10px 5px;
+    background: #8b70e8;
+    color: white;
+    box-shadow: 0 5px 0 #6246bb;
+}
+
+.action:hover {
+    filter: brightness(1.08);
+}
+
+.action:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.new-task {
+    background: #ffad60;
+    box-shadow: 0 5px 0 #df8841;
+}
+
+.feedback {
+    font-size: 21px;
+    font-weight: 900;
+    min-height: 35px;
+    margin: 15px;
+}
+
+.score {
+    display: inline-block;
+    background: #fff1bd;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 900;
+    color: #a16b14;
+    font-size: 17px;
+}
+
+.comparison {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.number-box {
+    background: #e8e0ff;
+    border-radius: 20px;
+    width: 110px;
+    height: 100px;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    font-weight: 900;
+    color: #6246bb;
+}
+
+.signs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.signs button {
+    width: 80px;
+    height: 75px;
+    font-size: 40px;
+    font-weight: 900;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    background: #ffad60;
+    box-shadow: 0 5px 0 #df8841;
+    cursor: pointer;
+}
+
+.signs button:hover {
+    transform: translateY(-3px);
+}
+
+.groups {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px auto;
+    max-width: 650px;
+}
+
+.group {
+    background: #e7f9f4;
+    border: 3px dashed #4fc9b0;
+    border-radius: 18px;
+    padding: 10px;
+    min-width: 85px;
+    font-size: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+}
+
+.group-size {
+    color: #299d88;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #8b8fa5;
+    font-weight: 700;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav button {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .page {
+        padding: 20px 10px;
+    }
+
+    .example {
+        font-size: 40px;
+    }
+
+    .comparison {
+        gap: 10px;
+    }
+
+    .number-box {
+        width: 85px;
+        height: 85px;
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌈 მხიარული მათემატიკა 🌈</h1>
+    <p>ვისწავლოთ მათემატიკა თამაშით! 🧸</p>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage(0,this)">
+        ➕ მიმატება-გამოკლება
+    </button>
+
+    <button onclick="showPage(1,this)">
+        🔢 შედარება
+    </button>
+
+    <button onclick="showPage(2,this)">
+        🍎 დაჯგუფება
+    </button>
+</nav>
+
+<main>
+
+<!-- გვერდი 1 -->
+
+<section class="page active" id="page0">
+
+    <h2>🧮 მიმატება და გამოკლება</h2>
+
+    <p class="instruction">
+        ამოხსენი მაგალითი და ჩაწერე პასუხი!
+    </p>
+
+    <div class="task">
+
+        <div class="objects" id="mathObjects">🍎 🍎 🍎</div>
+
+        <div class="example" id="mathExample">
+            3 + 2 = ?
+        </div>
+
+        <input type="number" id="mathAnswer"
+               min="0" max="20"
+               placeholder="?">
+
+        <br>
+
+        <button class="action" onclick="checkMath()">
+            პასუხის შემოწმება
+        </button>
+
+        <button class="action new-task" onclick="newMath()">
+            ახალი მაგალითი 🔄
+        </button>
+
+        <div class="feedback" id="mathFeedback"></div>
+
+    </div>
+
+    <div class="score">
+        ⭐ ქულები: <span id="mathScore">0</span>
+    </div>
+
+</section>
+
+
+<!-- გვერდი 2 -->
+
+<section class="page" id="page1">
+
+    <h2>⚖️ შევადაროთ რიცხვები</h2>
+
+    <p class="instruction">
+        აირჩიე სწორი ნიშანი: მეტობა, ნაკლებობა ან ტოლობა.
+    </p>
+
+    <div class="task">
+
+        <div class="comparison">
+
+            <div class="number-box" id="leftNumber">5</div>
+
+            <div class="number-box" id="rightNumber">8</div>
+
+        </div>
+
+        <div class="signs">
+
+            <button onclick="checkSign('>')">&gt;</button>
+
+            <button onclick="checkSign('<')">&lt;</button>
+
+            <button onclick="checkSign('=')">=</button>
+
+        </div>
+
+        <div class="feedback" id="signFeedback"></div>
+
+        <button class="action new-task" onclick="newComparison()">
+            ახალი დავალება 🔄
+        </button>
+
+    </div>
+
+    <div class="score">
+        ⭐ ქულები: <span id="signScore">0</span>
+    </div>
+
+</section>
+
+
+<!-- გვერდი 3 -->
+
+<section class="page" id="page2">
+
+    <h2>🍓 დავაჯგუფოთ საგნები</h2>
+
+    <p class="instruction">
+        დააკვირდი საგნებს და უპასუხე კითხვას!
+    </p>
+
+    <div class="task">
+
+        <p class="instruction" id="groupQuestion">
+            რამდენი წყვილია?
+        </p>
+
+        <div class="groups" id="groupObjects"></div>
+
+        <p class="group-size" id="groupInfo">
+            თითო ჯგუფში 2 საგანია.
+        </p>
+
+        <input type="number" id="groupAnswer"
+               min="0" max="20"
+               placeholder="?">
+
+        <br>
+
+        <button class="action" onclick="checkGroup()">
+            პასუხის შემოწმება
+        </button>
+
+        <button class="action new-task" onclick="newGroup()">
+            ახალი დავალება 🔄
+        </button>
+
+        <div class="feedback" id="groupFeedback"></div>
+
+    </div>
+
+    <div class="score">
+        ⭐ ქულები: <span id="groupScore">0</span>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    🌟 იფიქრე, ითამაშე და ისწავლე! 🌟
+</footer>
+
+
+<script>
+
+// გვერდების შეცვლა
+
+function showPage(number, button) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById('page' + number)
+        .classList.add('active');
+
+    button.classList.add('active');
+}
+
+
+// შემთხვევითი რიცხვი
+
+function random(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+
+// ქულები
+
+let mathScore = 0;
+let signScore = 0;
+let groupScore = 0;
+
+
+// 1. მიმატება და გამოკლება
+
+let mathResult = 0;
+let mathDone = false;
+
+const emojis = ['🍎', '⭐', '🍓', '🐻', '🧸', '🍊'];
+
+function newMath() {
+
+    mathDone = false;
+
+    document.getElementById('mathAnswer').value = '';
+    document.getElementById('mathFeedback').textContent = '';
+
+    let a, b, operation;
+
+    operation = Math.random() < 0.5 ? '+' : '-';
+
+    if (operation === '+') {
+
+        a = random(0, 20);
+        b = random(0, 20 - a);
+
+        mathResult = a + b;
+
+    } else {
+
+        a = random(0, 20);
+        b = random(0, a);
+
+        mathResult = a - b;
+    }
+
+    document.getElementById('mathExample').textContent =
+        `${a} ${operation} ${b} = ?`;
+
+    let emoji = emojis[random(0, emojis.length - 1)];
+
+    let total = a + b;
+
+    if (total === 0) {
+        document.getElementById('mathObjects').textContent = '🌟';
+    } else {
+        document.getElementById('mathObjects').textContent =
+            emoji.repeat(total);
+    }
+}
+
+function checkMath() {
+
+    if (mathDone) return;
+
+    let answer = document.getElementById('mathAnswer').value;
+
+    if (answer === '') {
+        document.getElementById('mathFeedback').textContent =
+            '✏️ ჯერ ჩაწერე პასუხი!';
+        return;
+    }
+
+    if (Number(answer) === mathResult) {
+
+        mathScore++;
+        mathDone = true;
+
+        document.getElementById('mathScore').textContent = mathScore;
+
+        document.getElementById('mathFeedback').textContent =
+            '🎉 ყოჩაღ! სწორი პასუხია!';
+
+        document.getElementById('mathFeedback').style.color =
+            '#23a987';
+
+    } else {
+
+        document.getElementById('mathFeedback').textContent =
+            '😊 სცადე კიდევ ერთხელ!';
+        document.getElementById('mathFeedback').style.color =
+            '#ed8b35';
+    }
+}
+
+
+// 2. მეტობა, ნაკლებობა, ტოლობა
+
+let left = 0;
+let right = 0;
+let signDone = false;
+
+function newComparison() {
+
+    signDone = false;
+
+    left = random(0, 20);
+    right = random(0, 20);
+
+    // ვცდილობთ სხვადასხვა ტიპის შედარებებიც ხშირად შეგვხვდეს
+    if (Math.random() < 0.33) {
+        right = left;
+    }
+
+    document.getElementById('leftNumber').textContent = left;
+    document.getElementById('rightNumber').textContent = right;
+
+    document.getElementById('signFeedback').textContent = '';
+}
+
+function checkSign(sign) {
+
+    if (signDone) return;
+
+    let correct;
+
+    if (left > right) correct = '>';
+    else if (left < right) correct = '<';
+    else correct = '=';
+
+    if (sign === correct) {
+
+        signScore++;
+        signDone = true;
+
+        document.getElementById('signScore').textContent = signScore;
+
+        document.getElementById('signFeedback').textContent =
+            '🌟 შესანიშნავია! სწორია!';
+
+        document.getElementById('signFeedback').style.color =
+            '#23a987';
+
+    } else {
+
+        document.getElementById('signFeedback').textContent =
+            '💛 კიდევ სცადე!';
+        document.getElementById('signFeedback').style.color =
+            '#ed8b35';
+    }
+}
+
+
+// 3. წყვილები, სამეულები და სხვა დაჯგუფებები
+
+let groupResult = 0;
+let groupDone = false;
+
+const groupNames = {
+    2: 'წყვილი',
+    3: 'სამეული',
+    4: 'ოთხეული',
+    5: 'ხუთეული'
+};
+
+const groupEmojis = ['🍓', '🍎', '🌸', '⭐', '🍊'];
+
+function newGroup() {
+
+    groupDone = false;
+
+    document.getElementById('groupAnswer').value = '';
+    document.getElementById('groupFeedback').textContent = '';
+
+    // თითოეულ ჯგუფში საგნების რაოდენობა
+    let size = random(2, 5);
+
+    // ჯგუფების რაოდენობა
+    let count = random(2, Math.floor(20 / size));
+
+    groupResult = count;
+
+    let emoji = groupEmojis[random(0, groupEmojis.length - 1)];
+
+    document.getElementById('groupQuestion').textContent =
+        `რამდენი ${groupNames[size]} არის გამოსახული?`;
+
+    document.getElementById('groupInfo').textContent =
+        `თითო ჯგუფში ${size} საგანია.`;
+
+    let container = document.getElementById('groupObjects');
+
+    container.innerHTML = '';
+
+    // ჯგუფების დახატვა
+
+    for (let i = 0; i < count; i++) {
+
+        let group = document.createElement('div');
+
+        group.className = 'group';
+
+        for (let j = 0; j < size; j++) {
+
+            let item = document.createElement('span');
+
+            item.textContent = emoji;
+
+            group.appendChild(item);
+        }
+
+        container.appendChild(group);
+    }
+}
+
+function checkGroup() {
+
+    if (groupDone) return;
+
+    let answer = document.getElementById('groupAnswer').value;
+
+    if (answer === '') {
+        document.getElementById('groupFeedback').textContent =
+            '✏️ ჩაწერე პასუხი!';
+        return;
+    }
+
+    if (Number(answer) === groupResult) {
+
+        groupScore++;
+        groupDone = true;
+
+        document.getElementById('groupScore').textContent = groupScore;
+
+        document.getElementById('groupFeedback').textContent =
+            '🏆 ყოჩაღ! სწორად დაითვალე!';
+
+        document.getElementById('groupFeedback').style.color =
+            '#23a987';
+
+    } else {
+
+        document.getElementById('groupFeedback').textContent =
+            '😊 კიდევ ერთხელ დაითვალე ჯგუფები!';
+        document.getElementById('groupFeedback').style.color =
+            '#ed8b35';
+    }
+}
+
+
+// საწყისი დავალებები
+
+newMath();
+newComparison();
+newGroup();
+
+</script>
+
+</body>
+</html>
